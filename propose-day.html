@@ -1,0 +1,273 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Propose Day 💍</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Playfair+Display:wght@400;700&family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .sparkles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .sparkle {
+            position: absolute;
+            font-size: 25px;
+            animation: twinkle 3s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.2);
+            }
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            border-radius: 40px;
+            padding: 60px 50px;
+            box-shadow: 0 30px 100px rgba(102, 126, 234, 0.5);
+            text-align: center;
+        }
+
+        .ring-icon {
+            font-size: 120px;
+            margin-bottom: 30px;
+            animation: spin-ring 4s infinite ease-in-out;
+            display: inline-block;
+            filter: drop-shadow(0 10px 30px rgba(118, 75, 162, 0.6));
+        }
+
+        @keyframes spin-ring {
+            0%, 100% {
+                transform: rotate(-10deg);
+            }
+            50% {
+                transform: rotate(10deg);
+            }
+        }
+
+        h1 {
+            font-family: 'Pacifico', cursive;
+            font-size: 4rem;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+        }
+
+        .date {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: #764ba2;
+            margin-bottom: 40px;
+            font-style: italic;
+        }
+
+        .message-box {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+            padding: 40px;
+            border-radius: 25px;
+            margin: 30px 0;
+            border: 2px solid rgba(118, 75, 162, 0.3);
+        }
+
+        .message-box p {
+            font-size: 1.3rem;
+            line-height: 2;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .promise-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+
+        .promise-card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.2);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .promise-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(102, 126, 234, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .promise-card:hover::before {
+            left: 100%;
+        }
+
+        .promise-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(102, 126, 234, 0.3);
+        }
+
+        .promise-card .emoji {
+            font-size: 60px;
+            margin-bottom: 20px;
+        }
+
+        .promise-card h3 {
+            color: #764ba2;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .promise-card p {
+            color: #666;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        .quote {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            font-style: italic;
+            color: #764ba2;
+            margin: 30px 0;
+            padding: 25px;
+            border-left: 4px solid #667eea;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 10px;
+        }
+
+        .back-btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(118, 75, 162, 0.4);
+            transition: all 0.3s;
+            font-family: 'Quicksand', sans-serif;
+            margin-top: 30px;
+        }
+
+        .back-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(118, 75, 162, 0.6);
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            .container {
+                padding: 40px 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="sparkles" id="sparkles"></div>
+
+    <div class="container">
+        <div class="ring-icon">💍</div>
+        <h1>Propose Day</h1>
+        <p class="date">February 8, 2026</p>
+
+        <div class="message-box">
+            <p>Today I am making my intentions crystal clear. It is not just moments that I want with you I want forever. I want lazy Sunday mornings, spontaneous adventures, quiet evenings and everything in between. </p>
+            <p>You made me understand the feeling of true love and I want it endlessly. Therefore, today I am asking: will you be mine, not only for Valentine's Day Week but for all the days and years to come? 💍✨</p>
+        </div>
+
+        <div class="quote">
+            "In you I have found the love of my life and my closest, truest friend."
+        </div>
+
+        <div class="promise-cards">
+            <div class="promise-card">
+                <div class="emoji">💖</div>
+                <h3>My Promise</h3>
+                <p>My every breath is a testimon of the promise that I made to you to stand by your side, no matter whatever the situation is. </p>
+            </div>
+            <div class="promise-card">
+                <div class="emoji">🌟</div>
+                <h3>Our Future</h3>
+                <p>Together we will build a future filled with laughter, love, understanding and countless beautiful memories.</p>
+            </div>
+            <div class="promise-card">
+                <div class="emoji">🤝</div>
+                <h3>Our Bond</h3>
+                <p>Through ups and downs, joys and challenges, I will stand by you. Our bond grows stronger with each passing day.</p>
+            </div>
+        </div>
+
+        <button class="back-btn" onclick="window.location.href='pages.html'">
+            ← Back to Valentine's Week
+        </button>
+    </div>
+
+    <script>
+        // Create twinkling sparkles
+        function createSparkles() {
+            const sparklesContainer = document.getElementById('sparkles');
+            const sparkleEmojis = ['✨', '💫', '⭐', '🌟', '💎'];
+            
+            for (let i = 0; i < 40; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                sparkle.textContent = sparkleEmojis[Math.floor(Math.random() * sparkleEmojis.length)];
+                sparkle.style.left = Math.random() * 100 + '%';
+                sparkle.style.top = Math.random() * 100 + '%';
+                sparkle.style.animationDelay = Math.random() * 3 + 's';
+                sparkle.style.animationDuration = (2 + Math.random() * 2) + 's';
+                sparklesContainer.appendChild(sparkle);
+            }
+        }
+        
+        createSparkles();
+    </script>
+</body>
+</html>

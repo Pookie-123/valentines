@@ -1,0 +1,547 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine's Week Surprises 💝</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Playfair+Display:wght@400;700&family=Quicksand:wght@300;400;500;600;700&family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --rose-pink: #ff6b9d;
+            --soft-pink: #ffc2d4;
+            --cream: #fff5f7;
+            --dark-rose: #c9184a;
+            --gold: #ffd700;
+            --purple: #a8577f;
+            --locked: #cccccc;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            min-height: 100vh;
+            background-image: 
+                linear-gradient(rgba(255, 192, 212, 0.7), rgba(255, 154, 158, 0.7)),
+                url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><text x="50%" y="50%" font-size="40" text-anchor="middle" dominant-baseline="middle" opacity="0.1">👨🏻‍❤️‍💋‍👨🏻</text></svg>');
+            background-size: cover, 100px 100px;
+            background-position: center, 0 0;
+            background-attachment: fixed;
+            position: relative;
+            padding: 40px 20px;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(255, 107, 157, 0.3) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 50%, rgba(255, 215, 0, 0.3) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            font-family: 'Pacifico', cursive;
+            font-size: 4rem;
+            color: var(--dark-rose);
+            text-shadow: 3px 3px 6px rgba(255, 107, 157, 0.4);
+            margin-bottom: 20px;
+        }
+
+        .subtitle {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2rem;
+            color: var(--purple);
+            margin-bottom: 30px;
+        }
+
+        .intro-text {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 25px;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            box-shadow: 0 20px 60px rgba(255, 107, 157, 0.3);
+            border: 2px solid rgba(255, 215, 0, 0.3);
+        }
+
+        .intro-text p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        /* Days Grid */
+        .days-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .day-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 0;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            position: relative;
+            overflow: hidden;
+            border: 3px solid var(--gold);
+            animation: fadeInUp 0.6s ease-out backwards;
+        }
+
+        .day-card:nth-child(1) { animation-delay: 0.1s; }
+        .day-card:nth-child(2) { animation-delay: 0.2s; }
+        .day-card:nth-child(3) { animation-delay: 0.3s; }
+        .day-card:nth-child(4) { animation-delay: 0.4s; }
+        .day-card:nth-child(5) { animation-delay: 0.5s; }
+        .day-card:nth-child(6) { animation-delay: 0.6s; }
+        .day-card:nth-child(7) { animation-delay: 0.7s; }
+        .day-card:nth-child(8) { animation-delay: 0.8s; }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .day-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 107, 157, 0.1), transparent);
+            transform: rotate(45deg);
+            transition: all 0.5s;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .day-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 30px 80px rgba(255, 107, 157, 0.4);
+        }
+
+        .day-card:hover::before {
+            left: 100%;
+        }
+
+        /* Photo Section */
+        .day-photo {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+            border-radius: 27px 27px 0 0;
+        }
+
+        .day-photo-placeholder {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, var(--soft-pink), var(--rose-pink));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 27px 27px 0 0;
+        }
+
+        .photo-icon {
+            font-size: 100px;
+            filter: drop-shadow(0 5px 15px rgba(255, 107, 157, 0.3));
+        }
+
+        /* Content Section */
+        .day-content {
+            padding: 30px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .day-date {
+            font-family: 'Playfair Display', serif;
+            font-size: 1rem;
+            color: var(--purple);
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .day-name {
+            font-family: 'Pacifico', cursive;
+            font-size: 2rem;
+            color: var(--dark-rose);
+            margin-bottom: 15px;
+        }
+
+        .day-caption {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: #666;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        /* Button Styles */
+        .access-button {
+            width: 100%;
+            background: linear-gradient(135deg, var(--rose-pink), var(--dark-rose));
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-radius: 15px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(255, 107, 157, 0.4);
+            transition: all 0.3s;
+            font-family: 'Quicksand', sans-serif;
+            position: relative;
+        }
+
+        .access-button:hover:not(:disabled) {
+            transform: scale(1.02);
+            box-shadow: 0 15px 40px rgba(255, 107, 157, 0.6);
+        }
+
+        .access-button:disabled {
+            background: linear-gradient(135deg, #999999, #666666);
+            cursor: not-allowed;
+            opacity: 0.8;
+        }
+
+        .access-button:disabled:hover {
+            transform: none;
+        }
+
+        .button-countdown {
+            display: block;
+            font-size: 0.9rem;
+            margin-top: 5px;
+            font-weight: 500;
+        }
+
+        /* Back button */
+        .back-button {
+            position: fixed;
+            top: 30px;
+            left: 30px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            color: var(--dark-rose);
+            border: 2px solid var(--soft-pink);
+            padding: 12px 25px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(255, 107, 157, 0.3);
+            transition: all 0.3s;
+            font-family: 'Quicksand', sans-serif;
+            z-index: 100;
+        }
+
+        .back-button:hover {
+            background: var(--soft-pink);
+            transform: scale(1.05);
+        }
+
+        /* Floating particles */
+        .particle {
+            position: fixed;
+            pointer-events: none;
+            animation: float-particle 20s infinite linear;
+            opacity: 0.3;
+            font-size: 20px;
+        }
+
+        @keyframes float-particle {
+            0% {
+                transform: translate(0, 100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.3;
+            }
+            90% {
+                opacity: 0.3;
+            }
+            100% {
+                transform: translate(100px, -100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            .subtitle {
+                font-size: 1.5rem;
+            }
+            .days-grid {
+                grid-template-columns: 1fr;
+            }
+            .back-button {
+                top: 20px;
+                left: 20px;
+                padding: 10px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="back-button" onclick="window.location.href='index.html'">← Back</button>
+
+    <div class="container">
+        <header>
+            <h1>Valentine's Week 💝</h1>
+            <p class="subtitle">7 Days of Love & Romance</p>
+            <div class="intro-text">
+                <p>Valentine's Week has its own charm on every day and each day is different from the rest. Dive into the delightful moments and surprises that have been kept for you. Every gift gets unwrapped on its special day! 💕</p>
+            </div>
+        </header>
+
+        <div class="days-grid" id="daysGrid">
+            <!-- Days will be generated by JavaScript -->
+        </div>
+    </div>
+
+    <script>
+        const valentineDays = [
+            {
+                date: 7,
+                month: 2,
+                year: 2026,
+                name: "Rose Day",
+                icon: "🌹",
+                caption: "Every rose speaks of love silently in a language known only to the heart",
+                photo: "pictures/rose-day.jpeg", // Add your photo URL here
+                page: "rose-day.html"
+            },
+            {
+                date: 8,
+                month: 2,
+                year: 2026,
+                name: "Propose Day",
+                icon: "💍",
+                caption: "In your eyes, I found my home. In your heart, I found my love",
+                photo: "pictures/propose-day.jpeg", // Add your photo URL here
+                page: "propose-day.html"
+            },
+            {
+                date: 9,
+                month: 2,
+                year: 2026,
+                name: "Chocolate Day",
+                icon: "🍫",
+                caption: "Life is like a box of chocolates, but with you, every piece is my favourite",
+                photo: "pictures/chocolate-day.jpeg", // Add your photo URL here
+                page: "chocolate-day.html"
+            },
+            {
+                date: 10,
+                month: 2,
+                year: 2026,
+                name: "Teddy Day",
+                icon: "🧸",
+                caption: "Soft hugs and warm cuddles..everything I feel when im with you",
+                photo: "pictures/teddy-day.jpeg", // Add your photo URL here
+                page: "teddy-day.html"
+            },
+            {
+                date: 11,
+                month: 2,
+                year: 2026,
+                name: "Promise Day",
+                icon: "🤝",
+                caption: "I promise to love you in all your forms now and forever",
+                photo: "pictures/promise-day.jpeg", // Add your photo URL here
+                page: "promise-day.html"
+            },
+            {
+                date: 12,
+                month: 2,
+                year: 2026,
+                name: "Hug Day",
+                icon: "🤗",
+                caption: "A hug from you makes everything better. You are my safe place",
+                photo: "pictures/hug-day.jpeg", // Add your photo URL here
+                page: "hug-day.html"
+            },
+            {
+                date: 13,
+                month: 2,
+                year: 2026,
+                name: "Kiss Day",
+                icon: "💋",
+                caption: "Your kiss is my favourite hello and my hardest goodbye",
+                photo: "pictures/kiss-day.jpeg", // Add your photo URL here
+                page: "kiss-day.html"
+            },
+            {
+                date: 14,
+                month: 2,
+                year: 2026,
+                name: "Valentine's Day",
+                icon: "💖",
+                caption: "Happy Valentine's Day, my love! Here's to our beautiful journey together and forever",
+                photo: "pictures/valentines-day.jpeg", // Add your photo URL here
+                page: "valentine-day.html"
+            }
+        ];
+
+        function createDayCards() {
+            const grid = document.getElementById('daysGrid');
+            const currentDate = new Date();
+            
+            valentineDays.forEach((day, index) => {
+                const dayDate = new Date(day.year, day.month - 1, day.date);
+                dayDate.setHours(0, 0, 0, 0); // Set to start of day
+                const isUnlocked = currentDate >= dayDate;
+                
+                const card = document.createElement('div');
+                card.className = 'day-card';
+                
+                // Photo section
+                let photoHTML = '';
+                if (day.photo) {
+                    photoHTML = `<img src="${day.photo}" alt="${day.name}" class="day-photo">`;
+                } else {
+                    photoHTML = `
+                        <div class="day-photo-placeholder">
+                            <div class="photo-icon">${day.icon}</div>
+                        </div>
+                    `;
+                }
+                
+                // Content section
+                const buttonId = `button-${index}`;
+                card.innerHTML = `
+                    ${photoHTML}
+                    <div class="day-content">
+                        <div class="day-date">February ${day.date}, 2026</div>
+                        <div class="day-name">${day.name}</div>
+                        <div class="day-caption">${day.caption}</div>
+                        <button class="access-button" id="${buttonId}" 
+                            ${!isUnlocked ? 'disabled' : ''} 
+                            onclick="${isUnlocked ? `accessDay('${day.page}')` : 'return false;'}">
+                            ${isUnlocked ? 'Open Surprise ✨' : '🔒 Locked'}
+                            ${!isUnlocked ? `<span class="button-countdown" id="countdown-${index}">Loading...</span>` : ''}
+                        </button>
+                    </div>
+                `;
+                
+                grid.appendChild(card);
+                
+                // Start countdown for locked days
+                if (!isUnlocked) {
+                    startCountdown(`countdown-${index}`, `button-${index}`, dayDate, day.page);
+                }
+            });
+        }
+
+        function startCountdown(countdownId, buttonId, targetDate, page) {
+            const countdownElement = document.getElementById(countdownId);
+            const buttonElement = document.getElementById(buttonId);
+            
+            function updateCountdown() {
+                const now = new Date();
+                const distance = targetDate - now;
+                
+                if (distance < 0) {
+                    // Unlock the button
+                    buttonElement.disabled = false;
+                    buttonElement.innerHTML = 'Open Surprise ✨';
+                    buttonElement.onclick = function() { accessDay(page); };
+                    return;
+                }
+                
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+                
+                let countdownText = 'Come back in ';
+                
+                if (days > 0) {
+                    countdownText += `${days}d ${hours}h ${minutes}m ${seconds}s`;
+                } else if (hours > 0) {
+                    countdownText += `${hours}h ${minutes}m ${seconds}s`;
+                } else if (minutes > 0) {
+                    countdownText += `${minutes}m ${seconds}s`;
+                } else {
+                    countdownText += `${seconds}s`;
+                }
+                
+                countdownElement.textContent = countdownText;
+            }
+            
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+        }
+
+        function accessDay(page) {
+            window.location.href = page;
+        }
+
+        // Create floating particles
+        function createParticles() {
+            const particles = ['💕', '💖', '💗', '💝', '🌹', '💐', '✨', '⭐'];
+            for (let i = 0; i < 15; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.textContent = particles[Math.floor(Math.random() * particles.length)];
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 20 + 's';
+                particle.style.animationDuration = (20 + Math.random() * 10) + 's';
+                document.body.appendChild(particle);
+            }
+        }
+
+        // Initialize
+        createDayCards();
+        createParticles();
+    </script>
+</body>
+</html>

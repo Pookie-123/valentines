@@ -1,0 +1,335 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Promise Day 🤝</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Playfair+Display:wght@400;700&family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 50%, #a8edea 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .stars-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .star {
+            position: absolute;
+            font-size: 20px;
+            animation: twinkle-star 4s infinite;
+        }
+
+        @keyframes twinkle-star {
+            0%, 100% {
+                opacity: 0.3;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.3);
+            }
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            border-radius: 40px;
+            padding: 60px 50px;
+            box-shadow: 0 30px 100px rgba(79, 172, 254, 0.5);
+            text-align: center;
+        }
+
+        .promise-icon {
+            font-size: 120px;
+            margin-bottom: 30px;
+            animation: shake-hands 2s infinite ease-in-out;
+            display: inline-block;
+            filter: drop-shadow(0 10px 30px rgba(0, 242, 254, 0.6));
+        }
+
+        @keyframes shake-hands {
+            0%, 100% {
+                transform: rotate(-5deg);
+            }
+            50% {
+                transform: rotate(5deg);
+            }
+        }
+
+        h1 {
+            font-family: 'Pacifico', cursive;
+            font-size: 4rem;
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+        }
+
+        .date {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: #4facfe;
+            margin-bottom: 40px;
+            font-style: italic;
+        }
+
+        .message-box {
+            background: linear-gradient(135deg, rgba(79, 172, 254, 0.1), rgba(0, 242, 254, 0.1));
+            padding: 40px;
+            border-radius: 25px;
+            margin: 30px 0;
+            border: 2px solid rgba(79, 172, 254, 0.3);
+        }
+
+        .message-box p {
+            font-size: 1.3rem;
+            line-height: 2;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .promises-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .promise-item {
+            background: white;
+            padding: 35px;
+            border-radius: 25px;
+            box-shadow: 0 15px 40px rgba(79, 172, 254, 0.2);
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            position: relative;
+            overflow: hidden;
+            border: 2px solid transparent;
+        }
+
+        .promise-item::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(79, 172, 254, 0.1), rgba(0, 242, 254, 0.1));
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .promise-item:hover {
+            transform: translateY(-15px) scale(1.03);
+            box-shadow: 0 25px 60px rgba(79, 172, 254, 0.4);
+            border-color: #4facfe;
+        }
+
+        .promise-item:hover::after {
+            opacity: 1;
+        }
+
+        .promise-item .emoji {
+            font-size: 70px;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .promise-item h3 {
+            color: #4facfe;
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .promise-item p {
+            color: #555;
+            font-size: 1.05rem;
+            line-height: 1.7;
+            position: relative;
+            z-index: 1;
+        }
+
+        .quote {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            font-style: italic;
+            color: #4facfe;
+            margin: 30px 0;
+            padding: 25px;
+            border-left: 4px solid #00f2fe;
+            background: rgba(168, 237, 234, 0.3);
+            border-radius: 10px;
+        }
+
+        .oath-section {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            padding: 45px;
+            border-radius: 25px;
+            margin: 40px 0;
+            color: white;
+            box-shadow: 0 20px 50px rgba(102, 126, 234, 0.4);
+        }
+
+        .oath-section h3 {
+            font-size: 2rem;
+            margin-bottom: 25px;
+            font-family: 'Pacifico', cursive;
+        }
+
+        .oath-section p {
+            font-size: 1.2rem;
+            line-height: 2;
+            margin-bottom: 15px;
+        }
+
+        .signature {
+            margin-top: 30px;
+            font-family: 'Pacifico', cursive;
+            font-size: 1.8rem;
+            color: #ffd700;
+        }
+
+        .back-btn {
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(79, 172, 254, 0.4);
+            transition: all 0.3s;
+            font-family: 'Quicksand', sans-serif;
+            margin-top: 30px;
+        }
+
+        .back-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(79, 172, 254, 0.6);
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            .container {
+                padding: 40px 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="stars-bg" id="starsBg"></div>
+
+    <div class="container">
+        <div class="promise-icon">🤝</div>
+        <h1>Promise Day</h1>
+        <p class="date">February 11, 2026</p>
+
+        <div class="message-box">
+            <p>Today I vow from my heart those things that I desire to keep.They are not merely words but rather pledges that I would keep as long as we are together. You deserve a person who keeps his promises and I promise you that I will be that person.</p>
+            <p>Each promise I create is a part of me thus to you, a commitment that I will always love and honor our love today, tomorrow and forever.</p>
+        </div>
+
+        <div class="quote">
+            "A promise is a commitment to the future, a bridge between intention and action."
+        </div>
+
+        <div class="promises-grid">
+            <div class="promise-item">
+                <div class="emoji">💖</div>
+                <h3>I Promise to Love You</h3>
+                <p>Through thick and thin, in joy and sorrow, I promise to love you unconditionally with all my heart and soul.</p>
+            </div>
+            <div class="promise-item">
+                <div class="emoji">🌟</div>
+                <h3>I Promise to Support You</h3>
+                <p>I will be your biggest cheerleader supporting your dreams and standing by your side through every challenge.</p>
+            </div>
+            <div class="promise-item">
+                <div class="emoji">🤗</div>
+                <h3>I Promise to Be There</h3>
+                <p>Whether you need a shoulder to cry on or someone to celebrate with, I promise to always be there for you.</p>
+            </div>
+            <div class="promise-item">
+                <div class="emoji">💬</div>
+                <h3>I Promise to Listen</h3>
+                <p>I will listen to your thoughts, your worries, your dreams, and your stories with patience and understanding.</p>
+            </div>
+            <div class="promise-item">
+                <div class="emoji">🌈</div>
+                <h3>I Promise to Grow</h3>
+                <p>I will grow with you, learn from our experiences together and become a better person because of our love.</p>
+            </div>
+            <div class="promise-item">
+                <div class="emoji">🔒</div>
+                <h3>I Promise to Be Loyal</h3>
+                <p>My heart belongs to you and you alone. I promise complete honesty, trust and unwavering loyalty.</p>
+            </div>
+        </div>
+
+        <div class="oath-section">
+            <h3>My Sacred Promise to You 💫</h3>
+            <p>I will commit myself to make you smile every single day without fail even when things are not going well.</p>
+            <p>You will always be my choice, over and over again, in every situation and circumstance.</p>
+            <p>I will envision and co-create with you a future filled with love, happiness, excitement and endless possibilities.</p>
+            <p>I pledge to never take you for granted to appreciate the little things and to remind you each day how amazing you are.</p>
+            <p>But first and foremost, I promise you that you will never have to struggle in this world alone, no matter where you go, my heart will be there with you.</p>
+            <div class="signature">— Forever Yours 💕</div>
+        </div>
+
+        <button class="back-btn" onclick="window.location.href='pages.html'">
+            ← Back to Valentine's Week
+        </button>
+    </div>
+
+    <script>
+        // Create twinkling stars
+        function createStars() {
+            const starsBg = document.getElementById('starsBg');
+            const starEmojis = ['⭐', '✨', '💫', '🌟'];
+            
+            for (let i = 0; i < 50; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.textContent = starEmojis[Math.floor(Math.random() * starEmojis.length)];
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 4 + 's';
+                star.style.animationDuration = (3 + Math.random() * 2) + 's';
+                starsBg.appendChild(star);
+            }
+        }
+        
+        createStars();
+    </script>
+</body>
+</html>

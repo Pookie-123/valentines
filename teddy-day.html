@@ -1,0 +1,311 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teddy Day 🧸</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Playfair+Display:wght@400;700&family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 50%, #ff9a9e 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .teddy-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .teddy-float {
+            position: absolute;
+            font-size: 40px;
+            animation: bounce 6s infinite ease-in-out;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0) rotate(-10deg);
+            }
+            50% {
+                transform: translateY(-40px) rotate(10deg);
+            }
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            border-radius: 40px;
+            padding: 60px 50px;
+            box-shadow: 0 30px 100px rgba(252, 182, 159, 0.5);
+            text-align: center;
+        }
+
+        .teddy-icon {
+            font-size: 130px;
+            margin-bottom: 30px;
+            animation: cuddle 3s infinite ease-in-out;
+            display: inline-block;
+            filter: drop-shadow(0 10px 30px rgba(255, 154, 158, 0.6));
+        }
+
+        @keyframes cuddle {
+            0%, 100% {
+                transform: scale(1) rotate(-3deg);
+            }
+            25% {
+                transform: scale(1.08) rotate(3deg);
+            }
+            50% {
+                transform: scale(1) rotate(-3deg);
+            }
+            75% {
+                transform: scale(1.08) rotate(3deg);
+            }
+        }
+
+        h1 {
+            font-family: 'Pacifico', cursive;
+            font-size: 4rem;
+            background: linear-gradient(135deg, #fcb69f, #ff9a9e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+        }
+
+        .date {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: #ff9a9e;
+            margin-bottom: 40px;
+            font-style: italic;
+        }
+
+        .message-box {
+            background: linear-gradient(135deg, rgba(252, 182, 159, 0.15), rgba(255, 154, 158, 0.15));
+            padding: 40px;
+            border-radius: 25px;
+            margin: 30px 0;
+            border: 2px solid rgba(255, 154, 158, 0.3);
+        }
+
+        .message-box p {
+            font-size: 1.3rem;
+            line-height: 2;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .cuddle-reasons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+
+        .cuddle-card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(252, 182, 159, 0.3);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cuddle-card::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #ffecd2, #fcb69f, #ff9a9e);
+            border-radius: 20px;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .cuddle-card:hover::before {
+            opacity: 1;
+        }
+
+        .cuddle-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(252, 182, 159, 0.4);
+        }
+
+        .cuddle-card .emoji {
+            font-size: 60px;
+            margin-bottom: 20px;
+        }
+
+        .cuddle-card h3 {
+            color: #ff9a9e;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .cuddle-card p {
+            color: #666;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        .quote {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            font-style: italic;
+            color: #ff9a9e;
+            margin: 30px 0;
+            padding: 25px;
+            border-left: 4px solid #fcb69f;
+            background: rgba(255, 236, 210, 0.5);
+            border-radius: 10px;
+        }
+
+        .hug-zone {
+            background: linear-gradient(135deg, #ffd3a5, #fd6585);
+            padding: 40px;
+            border-radius: 25px;
+            margin: 30px 0;
+            box-shadow: 0 15px 40px rgba(253, 101, 133, 0.4);
+            color: white;
+        }
+
+        .hug-zone h3 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            font-family: 'Pacifico', cursive;
+        }
+
+        .hug-zone p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+        }
+
+        .back-btn {
+            background: linear-gradient(135deg, #fcb69f, #ff9a9e);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(255, 154, 158, 0.4);
+            transition: all 0.3s;
+            font-family: 'Quicksand', sans-serif;
+            margin-top: 30px;
+        }
+
+        .back-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(255, 154, 158, 0.6);
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            .container {
+                padding: 40px 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="teddy-bg" id="teddyBg"></div>
+
+    <div class="container">
+        <div class="teddy-icon">🧸</div>
+        <h1>Teddy Day</h1>
+        <p class="date">February 10, 2026</p>
+
+        <div class="message-box">
+            <p>In the same way that a teddy bear gives comfort and warmth, you infuse my life with joy and happiness. You are my cuddle buddy, my comfort zone and my endless source of happiness. I experience safety, love and the feeling of being completely at home when I am with you.</p>
+            <p>This teddy bear may be soft and cuddly however, it can hardly be compared to your warm hugs and loving touch. I can never ask for a better comfort! 🧸💕</p>
+        </div>
+
+        <div class="quote">
+            "A hug is a perfect gift..one size fits all, and nobody minds if you exchange it."
+        </div>
+
+        <div class="cuddle-reasons">
+            <div class="cuddle-card">
+                <div class="emoji">🤗</div>
+                <h3>Your Hugs</h3>
+                <p>Your hugs are my favourite place in the world. They make everything better and remind me I am exactly where I belong.</p>
+            </div>
+            <div class="cuddle-card">
+                <div class="emoji">☁️</div>
+                <h3>Soft Comfort</h3>
+                <p>Like the softest teddy bear, you provide comfort on tough days and make every moment feel lighter.</p>
+            </div>
+            <div class="cuddle-card">
+                <div class="emoji">💫</div>
+                <h3>Warm Presence</h3>
+                <p>Your presence alone brings warmth to my heart, just like a teddy bear brings comfort to a child.</p>
+            </div>
+            <div class="cuddle-card">
+                <div class="emoji">🌙</div>
+                <h3>Peaceful Nights</h3>
+                <p>Thinking of you brings peace to my nights, like holding a beloved teddy before sleep.</p>
+            </div>
+        </div>
+
+        <div class="hug-zone">
+            <h3>Virtual Hug! 🤗</h3>
+            <p>At this very moment I am sending you my hug the biggest one, the warmest one, the most loving one and obviously a virtual one! Think of my arms enclosing your body and my hands holding you tightly so tightly that as if I never wanted to let you go. In fact you are the person whom I like to cuddle the most and therefore I look forward to our chest to chest embrace. Meanwhile you should keep in mind that I always think of you and keep you in my heart. You are my teddy bear and much more actually! 🧸💖</p>
+        </div>
+
+        <button class="back-btn" onclick="window.location.href='pages.html'">
+            ← Back to Valentine's Week
+        </button>
+    </div>
+
+    <script>
+        // Create floating teddies
+        function createTeddies() {
+            const teddyBg = document.getElementById('teddyBg');
+            const teddyEmojis = ['🧸', '🐻', '🤗', '💝', '🎀'];
+            
+            for (let i = 0; i < 20; i++) {
+                const teddy = document.createElement('div');
+                teddy.className = 'teddy-float';
+                teddy.textContent = teddyEmojis[Math.floor(Math.random() * teddyEmojis.length)];
+                teddy.style.left = Math.random() * 100 + '%';
+                teddy.style.top = Math.random() * 100 + '%';
+                teddy.style.animationDelay = Math.random() * 6 + 's';
+                teddy.style.animationDuration = (5 + Math.random() * 4) + 's';
+                teddy.style.fontSize = (30 + Math.random() * 30) + 'px';
+                teddyBg.appendChild(teddy);
+            }
+        }
+        
+        createTeddies();
+    </script>
+</body>
+</html>

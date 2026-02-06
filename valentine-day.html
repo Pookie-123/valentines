@@ -1,0 +1,543 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine's Day 💖</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Playfair+Display:wght@400;700&family=Quicksand:wght@300;400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ff0844 0%, #ffb199 25%, #ff0844 50%, #f7b733 75%, #fc4a1a 100%);
+            background-size: 400% 400%;
+            animation: gradient-shift 15s ease infinite;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradient-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .celebration-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .confetti {
+            position: absolute;
+            font-size: 25px;
+            animation: fall-confetti 12s infinite linear;
+            top: -150px;
+        }
+
+        @keyframes fall-confetti {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+            5% {
+                opacity: 1;
+            }
+            95% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(calc(100vh + 200px)) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1000px;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(15px);
+            border-radius: 40px;
+            padding: 70px 60px;
+            box-shadow: 0 40px 120px rgba(255, 8, 68, 0.6);
+            text-align: center;
+            border: 4px solid rgba(255, 215, 0, 0.5);
+        }
+
+        .valentine-icon {
+            font-size: 150px;
+            margin-bottom: 30px;
+            animation: mega-pulse 2s infinite ease-in-out;
+            display: inline-block;
+            filter: drop-shadow(0 15px 40px rgba(255, 8, 68, 0.7));
+        }
+
+        @keyframes mega-pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.2);
+            }
+        }
+
+        h1 {
+            font-family: 'Pacifico', cursive;
+            font-size: 5rem;
+            background: linear-gradient(135deg, #ff0844, #ffb199, #f7b733);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(255, 8, 68, 0.3);
+        }
+
+        .date {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: #ff0844;
+            margin-bottom: 40px;
+            font-style: italic;
+            font-weight: 700;
+        }
+
+        .main-message {
+            background: linear-gradient(135deg, rgba(255, 8, 68, 0.15), rgba(247, 183, 51, 0.15));
+            padding: 50px;
+            border-radius: 30px;
+            margin: 40px 0;
+            border: 3px solid rgba(255, 8, 68, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .main-message::before {
+            content: '💖';
+            position: absolute;
+            font-size: 300px;
+            opacity: 0.05;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .main-message h2 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3rem;
+            color: #ff0844;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .main-message p {
+            font-size: 1.4rem;
+            line-height: 2.2;
+            color: #333;
+            margin-bottom: 25px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .love-declaration {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a6f);
+            padding: 60px;
+            border-radius: 35px;
+            margin: 40px 0;
+            color: white;
+            box-shadow: 0 30px 80px rgba(238, 90, 111, 0.6);
+            position: relative;
+        }
+
+        .love-declaration h3 {
+            font-family: 'Pacifico', cursive;
+            font-size: 3rem;
+            margin-bottom: 30px;
+        }
+
+        .love-declaration p {
+            font-size: 1.5rem;
+            line-height: 2.3;
+            margin-bottom: 20px;
+        }
+
+        .love-reasons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin: 50px 0;
+        }
+
+        .reason-card {
+            background: white;
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 20px 50px rgba(255, 8, 68, 0.3);
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            border: 3px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .reason-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 8, 68, 0.2), transparent);
+            transition: left 0.6s;
+        }
+
+        .reason-card:hover::before {
+            left: 100%;
+        }
+
+        .reason-card:hover {
+            transform: translateY(-15px) rotate(-2deg);
+            box-shadow: 0 30px 70px rgba(255, 8, 68, 0.5);
+            border-color: #ff0844;
+        }
+
+        .reason-card .emoji {
+            font-size: 80px;
+            margin-bottom: 25px;
+        }
+
+        .reason-card h4 {
+            color: #ff0844;
+            font-size: 1.6rem;
+            margin-bottom: 20px;
+        }
+
+        .reason-card p {
+            color: #555;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .quote {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-style: italic;
+            color: #ff0844;
+            margin: 50px 0;
+            padding: 35px;
+            border-left: 6px solid #f7b733;
+            background: rgba(247, 183, 51, 0.15);
+            border-radius: 15px;
+        }
+
+        .final-message {
+            background: linear-gradient(135deg, #ffd700, #ffed4e);
+            padding: 60px;
+            border-radius: 35px;
+            margin: 40px 0;
+            box-shadow: 0 30px 80px rgba(255, 215, 0, 0.6);
+            color: #333;
+        }
+
+        .final-message h3 {
+            font-family: 'Pacifico', cursive;
+            font-size: 3rem;
+            color: #ff0844;
+            margin-bottom: 30px;
+        }
+
+        .final-message p {
+            font-size: 1.4rem;
+            line-height: 2.2;
+            margin-bottom: 20px;
+        }
+
+        .signature {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3rem;
+            color: #ff0844;
+            margin-top: 40px;
+        }
+
+        .heart-shower {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 2;
+            overflow: hidden;
+        }
+
+        .shower-heart {
+            position: absolute;
+            font-size: 40px;
+            animation: shower 8s infinite ease-in-out;
+            top: -150px;
+        }
+
+        @keyframes shower {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+            5% {
+                opacity: 0.9;
+            }
+            95% {
+                opacity: 0.9;
+            }
+            100% {
+                transform: translateY(calc(100vh + 200px)) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .video-container {
+            background: linear-gradient(135deg, rgba(255, 8, 68, 0.1), rgba(247, 183, 51, 0.1));
+            padding: 50px;
+            border-radius: 30px;
+            margin: 50px 0;
+            border: 3px solid rgba(255, 8, 68, 0.3);
+        }
+
+        .video-container h3 {
+            font-family: 'Pacifico', cursive;
+            font-size: 2.5rem;
+            color: #ff0844;
+            margin-bottom: 30px;
+        }
+
+        .video-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            background: #000;
+        }
+
+        .video-wrapper video {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .video-placeholder {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%; /* 16:9 aspect ratio */
+            background: linear-gradient(135deg, #ff0844, #f7b733);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .video-placeholder-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: white;
+        }
+
+        .video-placeholder-content .play-icon {
+            font-size: 100px;
+            margin-bottom: 20px;
+            opacity: 0.9;
+            animation: pulse-play 2s infinite;
+        }
+
+        @keyframes pulse-play {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 0.9;
+            }
+            50% {
+                transform: scale(1.1);
+                opacity: 1;
+            }
+        }
+
+        .video-placeholder-content p {
+            font-size: 1.5rem;
+            font-weight: 600;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .back-btn {
+            background: linear-gradient(135deg, #ff0844, #ffb199);
+            color: white;
+            border: none;
+            padding: 18px 50px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 15px 40px rgba(255, 8, 68, 0.5);
+            transition: all 0.3s;
+            font-family: 'Quicksand', sans-serif;
+            margin-top: 40px;
+        }
+
+        .back-btn:hover {
+            transform: scale(1.08);
+            box-shadow: 0 20px 50px rgba(255, 8, 68, 0.7);
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 3rem;
+            }
+            .container {
+                padding: 50px 35px;
+            }
+            .video-container {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="celebration-bg" id="celebrationBg"></div>
+    <div class="heart-shower" id="heartShower"></div>
+
+    <div class="container">
+        <div class="valentine-icon">💖</div>
+        <h1>Valentine's Day</h1>
+        <p class="date">February 14, 2026</p>
+
+        <div class="main-message">
+            <h2>My Dearest Neil,</h2>
+            <p> We have spent a wonderful week full of love together and now we are at the most special day of all. Valentine's Day isn't just any day it's OUR Valentine's Day, a joyful moment to reflect on our beautiful union and the bright future ahead of us.</p>
+            <p>Each rose, each vow, each embrace and each kiss we enjoyed this week are the reasons why I am here with you. And I want to assure you that my love for you is not dependent on flowers, chocolates or teddy bears. It has been set in my every inhale, every dream and every future I am excited about.</p>
+        </div>
+
+        <div class="quote">
+            "In all the world, there is no heart for me like yours. In all the world, there is no love for you like mine." by Maya Angelou
+        </div>
+
+        <div class="love-reasons">
+            <div class="reason-card">
+                <div class="emoji">🌟</div>
+                <h4>You Are My Everything</h4>
+                <p>You are not just my Valentine but also you are my best friend, my confidant, my inspiration and my greatest adventure. Life with you is magical.</p>
+            </div>
+            <div class="reason-card">
+                <div class="emoji">💫</div>
+                <h4>You Make Me Better</h4>
+                <p>Because of you I am kinder, braver and more loving. You bring out the best version of me and I am grateful every single day.</p>
+            </div>
+            <div class="reason-card">
+                <div class="emoji">🎯</div>
+                <h4>You Understand Me</h4>
+                <p>You see me..the real me and love me anyway. You accept my quirks, support my dreams and make me feel truly understood.</p>
+            </div>
+            <div class="reason-card">
+                <div class="emoji">🌈</div>
+                <h4>You Bring Joy</h4>
+                <p>Your laughter is my favourite sound. Your smile lights up my world. With you even ordinary moments become extraordinary memories.</p>
+            </div>
+            <div class="reason-card">
+                <div class="emoji">🔥</div>
+                <h4>You Ignite Passion</h4>
+                <p>The chemistry we share, the connection we have.. it's electric, intense and absolutely irreplaceable. You set my soul on fire.</p>
+            </div>
+            <div class="reason-card">
+                <div class="emoji">🏡</div>
+                <h4>You're My Home</h4>
+                <p>Wherever you are, that's where I belong. In your arms, I have found my safe haven, my peace and my forever home.</p>
+            </div>
+        </div>
+
+        <div class="love-declaration">
+            <h3>My Promise to You Today and Always</h3>
+            <p>I will love you with all my heart, both gently and passionately, whether the sky is blue or grey I make this promise to you.</p>
+            <p>Choosing you over and over again shall be my daily habit in all aspects of life.</p>
+            <p>I will share my happiness and my tears with you, I will dream and create with you.</p>
+            <p>As your boyfriend, I promise to be your partner, your supporter, your advocate and your safe haven.</p>
+            <p>Our love story is not ending, it's just the beginning and the next great chapters of the story are still to be written.</p>
+        </div>
+
+        <div class="final-message">
+            <h3>Happy Valentine's Day, My Love! 💖</h3>
+            <p>Thank you for being you. Thank you for choosing me. Thank you for making each day as if it were Valentine's Day. You are my biggest blessing, my most profound love and my eternal Valentine.</p>
+            <p>Here's to us our past, our present and our gorgeous future together. I love you beyond what words can tell, beyond what roses can symbol and beyond what chocolate can sweeten. You are my everything. 💕✨</p>
+            <p>Since forever and till forever, my heart belongs to you.</p>
+            <div class="signature">All My Love, Always 💖</div>
+        </div>
+
+
+        <!-- Video Section -->
+        <div class="video-container">
+            <h3>A Special Video For You 💕</h3>
+            <div class="video-wrapper">
+                <video controls>
+                    <source src="" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+        </div>
+
+        <button class="back-btn" onclick="window.location.href='pages.html'">
+            ← Back to Valentine's Week
+        </button>
+    </div>
+
+    <script>
+        // Create celebration confetti
+        function createConfetti() {
+            const celebrationBg = document.getElementById('celebrationBg');
+            const confettiEmojis = ['💖', '💝', '💕', '💗', '💓', '❤️', '🌹', '💐', '✨', '⭐', '🎉', '🎊'];
+            
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.textContent = confettiEmojis[Math.floor(Math.random() * confettiEmojis.length)];
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.animationDelay = Math.random() * 12 + 's';
+                confetti.style.animationDuration = (10 + Math.random() * 8) + 's';
+                celebrationBg.appendChild(confetti);
+            }
+        }
+
+        // Create heart shower
+        function createHeartShower() {
+            const heartShower = document.getElementById('heartShower');
+            const hearts = ['💖', '💕', '💗', '💝', '👨🏻‍❤️‍💋‍👨🏻'];
+            
+            for (let i = 0; i < 25; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'shower-heart';
+                heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 8 + 's';
+                heart.style.animationDuration = (6 + Math.random() * 4) + 's';
+                heartShower.appendChild(heart);
+            }
+        }
+        
+        createConfetti();
+        createHeartShower();
+    </script>
+</body>
+</html>

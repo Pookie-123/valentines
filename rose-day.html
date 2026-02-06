@@ -1,0 +1,266 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rose Day 🌹</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Playfair+Display:wght@400;700&family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 50%, #c44569 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .rose-petals {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .petal {
+            position: absolute;
+            font-size: 30px;
+            animation: fall 15s infinite linear;
+            opacity: 0.7;
+            top: -150px;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+            5% {
+                opacity: 0.7;
+            }
+            95% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(calc(100vh + 200px)) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            border-radius: 40px;
+            padding: 60px 50px;
+            box-shadow: 0 30px 100px rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+
+        .rose-icon {
+            font-size: 120px;
+            margin-bottom: 30px;
+            animation: bloom 2s infinite ease-in-out;
+            display: inline-block;
+            filter: drop-shadow(0 10px 30px rgba(238, 90, 111, 0.6));
+        }
+
+        @keyframes bloom {
+            0%, 100% {
+                transform: scale(1) rotate(-5deg);
+            }
+            50% {
+                transform: scale(1.1) rotate(5deg);
+            }
+        }
+
+        h1 {
+            font-family: 'Pacifico', cursive;
+            font-size: 4rem;
+            color: #c44569;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(196, 69, 105, 0.3);
+        }
+
+        .date {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: #ff6b6b;
+            margin-bottom: 40px;
+            font-style: italic;
+        }
+
+        .message-box {
+            background: linear-gradient(135deg, rgba(255, 107, 107, 0.1), rgba(238, 90, 111, 0.1));
+            padding: 40px;
+            border-radius: 25px;
+            margin: 30px 0;
+            border: 2px solid rgba(196, 69, 105, 0.3);
+        }
+
+        .message-box p {
+            font-size: 1.3rem;
+            line-height: 2;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .quote {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-style: italic;
+            color: #c44569;
+            margin: 30px 0;
+            padding: 20px;
+            border-left: 4px solid #ff6b6b;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 10px;
+        }
+
+        .rose-meanings {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+        }
+
+        .meaning-card {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .meaning-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .meaning-card .emoji {
+            font-size: 50px;
+            margin-bottom: 15px;
+        }
+
+        .meaning-card h3 {
+            color: #c44569;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .meaning-card p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        .back-btn {
+            background: linear-gradient(135deg, #ff6b6b, #c44569);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(196, 69, 105, 0.4);
+            transition: all 0.3s;
+            font-family: 'Quicksand', sans-serif;
+            margin-top: 30px;
+        }
+
+        .back-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(196, 69, 105, 0.6);
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            .container {
+                padding: 40px 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="rose-petals" id="petals"></div>
+
+    <div class="container">
+        <div class="rose-icon">🌹</div>
+        <h1>Rose Day</h1>
+        <p class="date">February 7, 2026</p>
+
+        <div class="message-box">
+            <p>Just like a flowering rose that gets even more beautiful with every day that passes, my love for you keeps getting more and more attractive. A red rose is one of the strongest symbols of passionate love and I have come here today to show you how completely, deeply and madly my heart was taken by you.</p>
+            <p>Each petal is a symbol of a moment when we were together..... a happiness that you gave me.. a memory that makes my heart beat faster. You are the most precious flower in the garden of my life.</p>
+        </div>
+
+        <div class="quote">
+            "A rose speaks of love silently, in a language known only to the heart."
+        </div>
+
+        <div class="rose-meanings">
+            <div class="meaning-card">
+                <div class="emoji">🌹</div>
+                <h3>Red Rose</h3>
+                <p>Deep love, passion and romance. The classic symbol of true love.</p>
+            </div>
+            <div class="meaning-card">
+                <div class="emoji">🌸</div>
+                <h3>Pink Rose</h3>
+                <p>Admiration, joy and gratitude. Perfect for showing appreciation.</p>
+            </div>
+            <div class="meaning-card">
+                <div class="emoji">🤍</div>
+                <h3>White Rose</h3>
+                <p>Purity, innocence and new beginnings in a relationship.</p>
+            </div>
+            <div class="meaning-card">
+                <div class="emoji">💛</div>
+                <h3>Yellow Rose</h3>
+                <p>Friendship, care and the warmth of companionship.</p>
+            </div>
+        </div>
+
+        <button class="back-btn" onclick="window.location.href='pages.html'">
+            ← Back to Valentine's Week
+        </button>
+    </div>
+
+    <script>
+        // Create falling rose petals
+        function createPetals() {
+            const petalsContainer = document.getElementById('petals');
+            const petalEmojis = ['🌹', '🥀', '🌺', '🌸'];
+            
+            for (let i = 0; i < 30; i++) {
+                const petal = document.createElement('div');
+                petal.className = 'petal';
+                petal.textContent = petalEmojis[Math.floor(Math.random() * petalEmojis.length)];
+                petal.style.left = Math.random() * 100 + '%';
+                petal.style.animationDelay = Math.random() * 15 + 's';
+                petal.style.animationDuration = (10 + Math.random() * 10) + 's';
+                petal.style.fontSize = (20 + Math.random() * 20) + 'px';
+                petalsContainer.appendChild(petal);
+            }
+        }
+        
+        createPetals();
+    </script>
+</body>
+</html>
